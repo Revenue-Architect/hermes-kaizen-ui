@@ -1278,7 +1278,11 @@
   /* Opaque workspace: the redesign's 92-96% veils let the dark frame grey the paper. */
   --portal-surface-stage-veil: var(--theme-background-seed);
   --portal-surface-stage-veil-conversation: var(--theme-background-seed);
-  /* The frame is dark in both modes, so whatever sits on it takes light ink. */
+}
+/* The frame is dark in both modes, so whatever sits on it takes light ink. Scoped to the rail
+   (global-nav) only: Portal reuses these tokens on light surfaces too (agent and routine cards,
+   section counts, chat tabs, chrome buttons, status chips), where light ink was unreadable. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin] [data-slot="global-nav"] {
   --portal-rail-ink: rgb(233 234 229 / 0.64);
   --portal-rail-ink-selected: #f1f2ed;
   --portal-rail-fill-hover: rgb(233 234 229 / 0.08);
@@ -1302,6 +1306,44 @@
 }
 :root.dark[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not([data-portal-accent]) {
   --portal-raw-accent: #d75143;
+}
+/* Light: Portal derives its muted text from --ui-base at 64/60/44 % alpha, tuned for a near-black
+   base. On Kaizen's softer ink those steps fall under 4.5:1, worst on hover rows and grey cards.
+   70 % keeps them a step under the 72 % tertiary tier and passes on white, paper and the hover fill.
+   Still alpha, so text over Hermes's header art keeps blending into it. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) {
+  --kz-portal-quiet-ink: color-mix(in srgb, var(--ui-base) 70%, transparent);
+  --portal-text-quaternary: var(--kz-portal-quiet-ink);
+  --ui-text-quaternary: var(--kz-portal-quiet-ink);
+  --portal-breadcrumb-ink: var(--kz-portal-quiet-ink);
+  --portal-tab-count-ink: var(--kz-portal-quiet-ink);
+  --conversation-scaffold-meta: var(--kz-portal-quiet-ink);
+  /* Amber #a95500 sat at 4.4:1 on its own tint. */
+  --portal-status-pending: #8a4b00;
+}
+/* The brand red is a fill colour; as text on its 10 % tint (Connected chips) it reads 3.3-3.8:1. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) .text-primary {
+  color: #9e3126;
+}
+/* Fine print set at 50-80 % of the muted ink (settings hints, section kickers) lands near 3:1. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) :is(.text-muted-foreground\/50, .text-muted-foreground\/60, .text-muted-foreground\/70, .text-muted-foreground\/80) {
+  color: var(--dt-muted-foreground);
+}
+/* Icons faded to 60 % (select chevrons, composer triggers) fall under 3:1 on light. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) :is(button, [role="button"]) svg.opacity-60 {
+  opacity: 0.85;
+}
+/* The model picker's search placeholder used the 60 % ink step. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) .mp-search-input::placeholder {
+  color: var(--kz-portal-quiet-ink);
+}
+/* Shortcut hints in the command palette sat at 55 %, about 2.6:1. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) [data-slot="kbd-group"].opacity-55 {
+  opacity: 0.85;
+}
+/* An idle filter field sat at 30 %; its placeholder was unreadable until focused. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) [data-slot="search-field"].opacity-30 {
+  opacity: 1;
 }
 /* Light: the chat sidebar sits on the paper side of the frame, a shade off white. */
 :root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) {
