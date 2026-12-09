@@ -1326,3 +1326,37 @@
   --kaizen-line: #343830;
   --kaizen-ink: #e7eae1;
 }
+
+/* Kaizen chat, quiet, in Portal too (2026-12-09). The quiet layer in plugin.mjs
+   now applies in both shells; these are the tokens it reads, which Portal did
+   not set, and two Portal-only pieces it has to account for. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"] {
+  --kaizen-soft: #f1f1ee;
+  --kaizen-muted: #66695f;
+  --kaizen-brand: #ce4436;
+  --kaizen-brand-ink: #b1372b;
+}
+:root.dark[data-shell="portal"][data-hermes-theme="kaizen"] {
+  --kaizen-soft: #272a26;
+  --kaizen-muted: #a1a698;
+  --kaizen-brand: #d75143;
+  --kaizen-brand-ink: #f08677;
+}
+/* The fade behind the composer is 10px wider than the column and painted over
+   the dark frame colour; its antialiased side edges showed as two thin lines.
+   Paint it with the stage colour alone. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"] [data-slot="composer-dock"][data-redesigned-composer]:not([data-popped-out])::before {
+  background: var(--kaizen-surface) !important;
+}
+/* Prompts scroll with the chat, so the band Portal draws behind a pinned
+   prompt has nothing to sit behind. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"] [data-slot="aui_sticky-prompt-edge"] {
+  display: none !important;
+}
+/* The quiet composer has no outline. Portal draws the composer edge with a
+   more specific !important rule, so the theme matches its selector plus the
+   theme attribute. On focus the quiet layer's own ring (a box-shadow) shows. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"] [data-portal-composer] [data-slot="composer-surface"],
+:root[data-shell="portal"][data-hermes-theme="kaizen"] [data-portal-composer] [data-slot="composer-surface"]:focus-within {
+  border-color: transparent !important;
+}
