@@ -772,7 +772,7 @@
     display: none;
   }
   /* A hover strip would open the nav without the page moving. */
-  :root[data-kz-nav] [data-contrib-shell] > div > .absolute.inset-y-0.w-1\.5.left-0 {
+  :root[data-kz-nav] :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > .absolute.inset-y-0.w-1\.5.left-0 {
     display: none;
   }
   :root[data-kz-nav] [data-narrow-overlay].left-0 {
@@ -1312,4 +1312,17 @@
 /* No stripes: the composer's colour edge stays off under Kaizen. */
 :root[data-shell="portal"][data-hermes-theme="kaizen"] :is(.portal-composer-edge, [data-room-composer-edge]) {
   display: none;
+}
+
+/* A2UI cards keep their Kaizen fill, line and ink in Portal too: the card rules are
+   shared by both shells, but these three values were only set for Classic. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"] {
+  --kaizen-surface: #ffffff;
+  --kaizen-line: #e7e7e2;
+  --kaizen-ink: #252622;
+}
+:root.dark[data-shell="portal"][data-hermes-theme="kaizen"] {
+  --kaizen-surface: #1b1d1b;
+  --kaizen-line: #343830;
+  --kaizen-ink: #e7eae1;
 }
