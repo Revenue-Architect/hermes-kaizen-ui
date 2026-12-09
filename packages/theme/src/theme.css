@@ -968,19 +968,21 @@
   border-radius: 0 0 20px 20px;
 }
 /* Hermes renders reasoning text and the waits around it through different
-   components. Give both the same muted treatment and keep their native states. */
-:root[data-kz-calm] :is([data-slot="aui_thinking-disclosure"], [data-slot="aui_response-loading"], [data-slot="aui_turn-activity"][data-state="active"]) {
+   components. Give both the same muted treatment and keep their native states.
+   Portal (Hermes 1.0) has no card nav, so data-kz-calm is never set there;
+   without the portal clause these rules went dead after the upgrade. */
+:root:is([data-kz-calm], [data-shell="portal"][data-hermes-theme="kaizen"]) :is([data-slot="aui_thinking-disclosure"], [data-slot="aui_response-loading"], [data-slot="aui_turn-activity"][data-state="active"]) {
   --conversation-scaffold-text: var(--kaizen-muted);
   --conversation-scaffold-meta: var(--kaizen-muted);
   opacity: 1;
 }
-:root[data-kz-calm] :is([data-slot="aui_thinking-disclosure"], [data-slot="aui_response-loading"], [data-slot="aui_turn-activity"]) .shimmer {
+:root:is([data-kz-calm], [data-shell="portal"][data-hermes-theme="kaizen"]) :is([data-slot="aui_thinking-disclosure"], [data-slot="aui_response-loading"], [data-slot="aui_turn-activity"]) .shimmer {
   animation: none;
   background: none;
   color: var(--kaizen-muted);
   -webkit-text-fill-color: currentColor;
 }
-:root[data-kz-calm] :is([data-slot="aui_response-loading"], [data-slot="aui_turn-activity"]) > .dither {
+:root:is([data-kz-calm], [data-shell="portal"][data-hermes-theme="kaizen"]) :is([data-slot="aui_response-loading"], [data-slot="aui_turn-activity"]) > .dither {
   flex: none;
   width: 6px;
   height: 6px;
@@ -989,12 +991,12 @@
   color: var(--kaizen-muted);
   background: currentColor;
 }
-:root[data-kz-calm] [data-slot="aui_thinking-body"] {
+:root:is([data-kz-calm], [data-shell="portal"][data-hermes-theme="kaizen"]) [data-slot="aui_thinking-body"] {
   margin-block-start: 4px;
   border-inline-start: 1px solid var(--kaizen-line);
   padding-inline-start: 10px;
 }
-:root[data-kz-calm] [data-slot="aui_reasoning-text"] {
+:root:is([data-kz-calm], [data-shell="portal"][data-hermes-theme="kaizen"]) [data-slot="aui_reasoning-text"] {
   color: var(--kaizen-muted);
   font-size: var(--conversation-tool-font-size, .75rem);
   line-height: 1.55;
