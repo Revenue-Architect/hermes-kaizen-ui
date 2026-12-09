@@ -1,7 +1,7 @@
 manifest_version: 2
 api_version: 1
 name: kaizen-theme
-version: "1.1.0"
+version: "1.2.0"
 description: >-
   Woday-inspired Kaizen theme for Hermes Desktop and the Webapp: dark navigation,
   rounded paper and charcoal workspaces, Hanken Grotesk and restrained signal red.

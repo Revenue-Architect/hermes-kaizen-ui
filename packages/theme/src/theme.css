@@ -1,6 +1,6 @@
 /* Adapted from KaizenOS's current console cascade, not its legacy design-v2.
    Every selector is theme-scoped; no events, routing or layout replacement. */
-:root[data-hermes-theme="kaizen"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) {
   --kaizen-ground: #ffffff;
   --kaizen-surface: #ffffff;
   --kaizen-soft: #eeeef1;
@@ -56,7 +56,7 @@
   --shadow-nous: none;
 }
 
-:root[data-hermes-theme="kaizen"][data-hermes-mode="dark"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"]))[data-hermes-mode="dark"] {
   --kaizen-ground: #09090b;
   --kaizen-surface: #141416;
   --kaizen-soft: #202023;
@@ -77,65 +77,65 @@
 
 /* Native shared controls; inline links, titlebar buttons and destructive
    actions retain their native semantics and hit targets. */
-:root[data-hermes-theme="kaizen"] [data-slot="button"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="button"] {
   border-radius: 999px;
   font-weight: 600;
   letter-spacing: -0.005em;
   box-shadow: none;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="button"][data-size^="icon"],
-:root[data-hermes-theme="kaizen"] [data-slot="button"][data-size="grip"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="button"][data-size^="icon"],
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="button"][data-size="grip"] {
   border-radius: 10px;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="button"][data-size="icon-titlebar"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="button"][data-size="icon-titlebar"] {
   border-radius: 4px;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="button"]:is([data-variant="text"], [data-variant="textStrong"], [data-variant="link"], [data-size="inline"], [data-size="micro"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="button"]:is([data-variant="text"], [data-variant="textStrong"], [data-variant="link"], [data-size="inline"], [data-size="micro"]) {
   border-radius: 0;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="button"][data-variant="outline"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="button"][data-variant="outline"] {
   border: 1px solid var(--kaizen-line);
 }
-:root[data-hermes-theme="kaizen"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"]) {
   border-radius: 10px;
   background-color: var(--kaizen-surface);
 }
-:root[data-hermes-theme="kaizen"] :is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="popover-content"], [data-slot="dropdown-menu-content"], [data-slot="context-menu-content"], [data-slot="command"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-slot="dialog-content"], [data-slot="sheet-content"], [data-slot="popover-content"], [data-slot="dropdown-menu-content"], [data-slot="context-menu-content"], [data-slot="command"]) {
   border-radius: 16px;
   background-color: var(--kaizen-surface);
   border-color: var(--kaizen-line);
   box-shadow: none;
 }
-:root[data-hermes-theme="kaizen"] :is([data-slot="dropdown-menu-item"], [data-slot="context-menu-item"], [data-slot="command-item"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-slot="dropdown-menu-item"], [data-slot="context-menu-item"], [data-slot="command-item"]) {
   border-radius: 8px;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="card"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="card"] {
   border-radius: 19px;
   border-color: var(--kaizen-line);
   box-shadow: none;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="tabs-list"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="tabs-list"] {
   border-radius: 999px;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="tabs-trigger"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="tabs-trigger"] {
   border-radius: 999px;
   text-transform: none;
   letter-spacing: -0.005em;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="sidebar-menu-button"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="sidebar-menu-button"] {
   border-radius: 12px;
 }
-:root[data-hermes-theme="kaizen"] :is([data-slot="badge"], [data-slot="switch"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-slot="badge"], [data-slot="switch"]) {
   border-radius: 999px;
 }
-:root[data-hermes-theme="kaizen"] :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is(button, a, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--kaizen-brand-ink);
   outline-offset: 3px;
 }
 
 /* Sidebar section eyebrows (Pinned, Sessions, Webhook…) read as quiet
    labels, as KaizenOS eyebrows do, instead of brand-coloured headers. */
-:root[data-hermes-theme="kaizen"] [class*="text-(--theme-primary)"][class*="uppercase"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [class*="text-(--theme-primary)"][class*="uppercase"] {
   color: var(--kaizen-muted);
 }
 
@@ -183,7 +183,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-hermes-theme="kaizen"] :is([data-slot="button"], [data-slot="input"], [data-slot="tabs-trigger"]) {
+  :root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-slot="button"], [data-slot="input"], [data-slot="tabs-trigger"]) {
     transition: none;
   }
 }
@@ -193,26 +193,26 @@
     background: Canvas;
     color: CanvasText;
   }
-  :root[data-hermes-theme="kaizen"] :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  :root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is(button, a, input, textarea, select, [tabindex]):focus-visible {
     outline-color: Highlight;
   }
 }
 
 /* Everything inside sits on the rail, not on its own panels. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is(.overflow-hidden, .overflow-auto):has([data-tree-tab="sessions"]),
-:root[data-hermes-theme="kaizen"] [data-tour="sessions-sidebar"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is(.overflow-hidden, .overflow-auto):has([data-tree-tab="sessions"]),
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-tour="sessions-sidebar"] {
   background: transparent;
 }
 /* The sidebar follows the rail's width (the host measures this element
    for the window backdrop; a fixed width left a pale column behind). */
-:root[data-hermes-theme="kaizen"] [data-tour="sessions-sidebar"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-tour="sessions-sidebar"] {
   width: 100% !important;
   min-width: 0 !important;
   border: 0;
 }
 /* Selected items read as the opposite pill, KaizenOS's active state. Its
    own text tokens flip too, so icons inside never vanish into the pill. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-active="true"]:is([data-sidebar="menu-button"], button), [aria-current="page"], [aria-selected="true"], [aria-pressed="true"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-active="true"]:is([data-sidebar="menu-button"], button), [aria-current="page"], [aria-selected="true"], [aria-pressed="true"]) {
   background: var(--kz-rail-active-bg);
   color: var(--kz-rail-active-ink);
   --foreground: var(--kz-rail-active-ink);
@@ -225,39 +225,39 @@
 }
 /* Hidden tab/list parents already suppress their rules. Changing border
    colours on every descendant triggered hundreds of native transitions. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) * {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) * {
   /* Palette swaps must be atomic. Native transition-colors otherwise
      leaves old-colour glyphs on the new inverse dock background. */
   transition-property: opacity !important;
 }
 /* Do not hide every pseudo-element: native Codicon glyphs live in
    ::before. Hidden tab/list parents already suppress their decorations. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is(.truncate, [data-slot="kbd-group"], [data-slot="sidebar-group"] ~ *) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is(.truncate, [data-slot="kbd-group"], [data-slot="sidebar-group"] ~ *) {
   transition-property: opacity, transform !important;
   transition-duration: 200ms;
   transition-timing-function: var(--kz-ease-out);
   transition-delay: 150ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0),
-  :root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) * {
+  :root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0),
+  :root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) * {
     transition: none !important;
   }
 }
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [role="tablist"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [role="tablist"] {
   padding-inline: 10px;
 }
 
 /* Bots uses a roster rather than SidebarGroup. Its compact dock shows
    complete, centred 34px avatars; full labels/tools return on expansion.
    These selectors only affect Bots inside the shared Sessions zone. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-slot="bots-roster"] > div {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-slot="bots-roster"] > div {
   padding-inline: 2px;
 }
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-slot="bots-roster"] button[data-roster-key] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-slot="bots-roster"] button[data-roster-key] {
   border-radius: 14px;
 }
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-slot="bots-roster"] button[data-roster-key][class*="bg-(--ui-row-active-background)"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-slot="bots-roster"] button[data-roster-key][class*="bg-(--ui-row-active-background)"] {
   /* Native hover uses chrome-action-hover, which is pale in light mode.
      Keep the selected row's red surface and white text together. */
   background: var(--kz-rail-active-bg);
@@ -270,12 +270,12 @@
 /* ---- Headings (KaizenOS console titles) --------------------------------
    Weight 600 with tight tracking; larger titles tighter still. The Hermes
    wordmark is a span in its own display face and is not touched. */
-:root[data-hermes-theme="kaizen"] :is(h1, h2, h3, h4, [data-slot="card-title"], [data-slot="dialog-title"], [data-slot="sheet-title"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is(h1, h2, h3, h4, [data-slot="card-title"], [data-slot="dialog-title"], [data-slot="sheet-title"]) {
   font-weight: 600;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
-:root[data-hermes-theme="kaizen"] h1 {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) h1 {
   letter-spacing: -0.045em;
 }
 :root[data-hermes-theme="kaizen"] [data-a2ui-surface] h3 {
@@ -291,14 +291,14 @@
 /* ---- Status chips (KaizenOS: soft tinted pill with a dot) -------------
    Only the status variants (success, warning, error, default tint) get the
    dot; label chips (muted, outline) and solid count badges stay plain. */
-:root[data-hermes-theme="kaizen"] [data-slot="badge"][class*="rounded-[3px]"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="badge"][class*="rounded-[3px]"] {
   padding: 3px 9px;
   font-size: 11px;
   font-weight: 560;
   line-height: 1.2;
   letter-spacing: 0;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="badge"]:is([class*="bg-emerald-500/10"], [class*="bg-amber-500/10"], [class*="bg-destructive/10"], [class*="bg-primary/10"])::before {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="badge"]:is([class*="bg-emerald-500/10"], [class*="bg-amber-500/10"], [class*="bg-destructive/10"], [class*="bg-primary/10"])::before {
   content: "";
   flex: none;
   width: 6px;
@@ -310,34 +310,34 @@
 /* Plain markdown code blocks (e.g. a raw A2UI fallback) took Tailwind's
    navy prose background under Hermes's ink text: unreadable. Use the
    console soft surface instead. */
-:root[data-hermes-theme="kaizen"] .prose {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) .prose {
   --tw-prose-pre-bg: var(--kaizen-soft);
 }
 
 /* October 13 user preference: more signal red across everyday controls.
    Keep neutral reading surfaces and semantic success/warning colours. */
-:root[data-hermes-theme="kaizen"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) {
   --ui-row-active-background: var(--kaizen-brand-soft);
   --ui-control-active-background: var(--kaizen-brand-soft);
 }
 /* Selected navigation is quiet graphite in both modes; signal red stays
    on actions and small active icons, not whole navigation rows. */
-:root[data-hermes-theme="kaizen"][data-hermes-mode] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"]))[data-hermes-mode] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) {
   --kz-rail-active-bg: #282b27;
   --kz-rail-active-ink: #f1f2ed;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="tabs-trigger"][data-state="active"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="tabs-trigger"][data-state="active"] {
   color: var(--kaizen-brand-ink);
   background: var(--kaizen-brand-soft);
 }
-:root[data-hermes-theme="kaizen"] [data-slot="switch"][data-state="checked"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="switch"][data-state="checked"] {
   background: var(--kaizen-brand);
 }
-:root[data-hermes-theme="kaizen"] [data-slot="switch-thumb"][data-state="checked"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="switch-thumb"][data-state="checked"] {
   background: #ffffff;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="button"]:is([data-variant="link"], [data-variant="textStrong"]),
-:root[data-hermes-theme="kaizen"] .prose a {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="button"]:is([data-variant="link"], [data-variant="textStrong"]),
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) .prose a {
   color: var(--kaizen-brand-ink);
 }
 
@@ -443,28 +443,28 @@
    tabs and the selected session already are. Presses answer with a slight
    scale. Bots' fills sit inside the rail edge when it is open; a clip keeps
    the collapsed avatars exactly where they are (no layout shift). */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover) {
   border-radius: 999px;
 }
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover, [role="tab"], [data-slot="bots-roster"] button[data-roster-key]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover, [role="tab"], [data-slot="bots-roster"] button[data-roster-key]) {
   transition-property: opacity, transform !important;
   transition-duration: 120ms;
   transition-timing-function: var(--kz-ease-out);
 }
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover, [role="tab"], [data-slot="bots-roster"] button[data-roster-key]):active {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover, [role="tab"], [data-slot="bots-roster"] button[data-roster-key]):active {
   transform: scale(0.98);
 }
 /* Inset the fill with a rail-coloured inset shadow: it paints over the fill's
    outer edge but under the content, so times, previews and avatars are never
    cut (a clip did cut them). Invisible on the rail when the row has no fill. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-slot="bots-roster"] button[data-roster-key] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-slot="bots-roster"] button[data-roster-key] {
   border-radius: 16px;
   box-shadow: inset 0 0 0 4px var(--kz-rail-bg);
 }
 /* A scrolling list ends in a soft fade while more sits below it, instead of a
    row sliced in half; at the end of the list, or when it fits, no fade. */
 @supports (animation-timeline: scroll()) {
-  :root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) .scrollbar-fade.overflow-y-auto {
+  :root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) .scrollbar-fade.overflow-y-auto {
     animation: kz-list-more linear both;
     animation-timeline: scroll(self);
   }
@@ -474,14 +474,14 @@
   to { mask-image: none; }
 }
 /* No hairlines: section labels keep their text and chevron only. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) button[aria-expanded] > span[class*="h-px"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) button[aria-expanded] > span[class*="h-px"] {
   display: none;
 }
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) input::placeholder {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) input::placeholder {
   color: var(--kz-rail-muted);
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover, [role="tab"], [data-slot="bots-roster"] button[data-roster-key]):active {
+  :root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover, [role="tab"], [data-slot="bots-roster"] button[data-roster-key]):active {
     transform: none;
   }
 }
@@ -490,7 +490,7 @@
    One soft field that holds the icon and the text, inset from the palette's
    edge. Its input is always focused, so the generic focus ring (drawn on the
    input alone, clipped by the palette top) is dropped; no hairline under it. */
-:root[data-hermes-theme="kaizen"] [data-slot="command-input-wrapper"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="command-input-wrapper"] {
   height: 40px;
   margin: 8px 8px 4px;
   padding-inline: 12px;
@@ -498,17 +498,17 @@
   border-radius: 12px;
   background: var(--kaizen-soft);
 }
-:root[data-hermes-theme="kaizen"] [data-slot="command-input"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="command-input"] {
   height: 40px;
   border-radius: 0;
 }
-:root[data-hermes-theme="kaizen"] [data-slot="command-input"]:focus-visible {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="command-input"]:focus-visible {
   outline: none;
 }
 
 /* The page you are on stays red under the pointer. Hover painted it grey, and
    on a phone hover sticks to the row you tapped, so the accent never showed. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-sidebar="menu-button"][class*="bg-(--ui-control-active-background)"]:is(*, :hover, :focus, :active) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"]), [data-narrow-overlay].left-0) [data-sidebar="menu-button"][class*="bg-(--ui-control-active-background)"]:is(*, :hover, :focus, :active) {
   border-color: transparent;
   background: var(--kz-rail-active-bg);
   color: var(--kz-rail-active-ink);
@@ -521,7 +521,7 @@
 /* ---- Card navigation ---------------------------------------------------
    The workspace gives the sidebar room on desktop and slides off on phone.
    The cards keep their own corner clipping throughout the move. */
-:root[data-hermes-theme="kaizen"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) {
   --kz-nav-width: 304px;
   --kz-nav-page-x: 322px;
   --kz-nav-page-y: 0px;
@@ -537,11 +537,11 @@
 }
 /* The nav is opaque and has no rectangular glass column. Leave saved glass
    preferences alone; suppress only the native sidebar seam for this theme. */
-:root[data-hermes-theme="kaizen"]:has([data-tree-tab="sessions"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])):has([data-tree-tab="sessions"]) {
   --glass-rail-edge: 0px !important;
 }
 /* The nav takes no room in the layout. It lies behind the page and is uncovered. */
-:root[data-kz-nav] [data-contrib-shell] > div > [data-tree-split] > div:has([data-tree-tab="sessions"]) {
+:root[data-kz-nav] :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:has([data-tree-tab="sessions"]) {
   flex: 0 0 0px !important;
   width: 0 !important;
   min-width: 0 !important;
@@ -572,23 +572,23 @@
 }
 
 /* A zero-width zone has nothing to resize. */
-:root[data-kz-nav] [data-contrib-shell] > div > [data-tree-split] > div:has([data-tree-tab="sessions"]) + div > [role="separator"] {
+:root[data-kz-nav] :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:has([data-tree-tab="sessions"]) + div > [role="separator"] {
   display: none;
 }
 /* The page: everything in the root split except the nav. No transform at rest,
    so fixed children keep the viewport as their box until the nav is in use. */
-:root[data-kz-nav] [data-contrib-shell] > div > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
+:root[data-kz-nav] :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
   transition: transform var(--kz-nav-close) var(--kz-ease-drawer);
 }
-:root:is([data-kz-nav="opening"], [data-kz-nav="open"]) [data-contrib-shell] > div > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
+:root:is([data-kz-nav="opening"], [data-kz-nav="open"]) :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
   transform: translate3d(var(--kz-nav-page-x), var(--kz-nav-page-y), 0);
   transition-duration: var(--kz-nav-open);
 }
-:root[data-kz-nav]:not([data-kz-nav="closed"]) [data-contrib-shell] > div > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
+:root[data-kz-nav]:not([data-kz-nav="closed"]) :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
   z-index: 1;
   background: var(--kaizen-surface);
 }
-:root:is([data-kz-nav="opening"], [data-kz-nav="closing"]) [data-contrib-shell] > div > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
+:root:is([data-kz-nav="opening"], [data-kz-nav="closing"]) :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
   will-change: transform;
 }
 /* The nav keeps its own layer for as long as it shows. Dropping the layer the
@@ -608,7 +608,7 @@
   z-index: 2;
 }
 /* The stage. Glass clears the shell's own background, so paint the layer inside it. */
-:root[data-kz-nav]:not([data-kz-nav="closed"]) [data-contrib-shell] > div:has(> [data-tree-split]) {
+:root[data-kz-nav]:not([data-kz-nav="closed"]) :is([data-contrib-shell] > div:has(> [data-tree-split]), [data-contrib-shell] [data-slot="layout-tree"]) {
   background: var(--kz-nav-stage);
 }
 
@@ -746,11 +746,11 @@
   }
 }
 /* Instant moves: keyboard shortcuts, and reduced motion. */
-:root[data-kz-nav-instant] :is([data-contrib-shell] > div > [data-tree-split] > div, [data-tree-group], [data-narrow-overlay], .kz-nav-rail, [data-sidebar="menu-item"], [data-zone-tabstrip], [role="tablist"]) {
+:root[data-kz-nav-instant] :is(:is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div, [data-tree-group], [data-narrow-overlay], .kz-nav-rail, [data-sidebar="menu-item"], [data-zone-tabstrip], [role="tablist"]) {
   transition: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-kz-nav] :is([data-contrib-shell] > div > [data-tree-split] > div, [data-tree-group], [data-narrow-overlay], .kz-nav-rail, [data-sidebar="menu-item"], [data-zone-tabstrip], [role="tablist"]) {
+  :root[data-kz-nav] :is(:is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div, [data-tree-group], [data-narrow-overlay], .kz-nav-rail, [data-sidebar="menu-item"], [data-zone-tabstrip], [role="tablist"]) {
     transition: none !important;
   }
 }
@@ -760,7 +760,7 @@
    It stays the drawer: it lies behind the page, which slides all the way off
    and leaves a 44px accent rail as the way back. */
 @media (max-width: 639.98px) {
-  :root[data-hermes-theme="kaizen"] {
+  :root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) {
     --kz-nav-page-x: 100vw;
     --kz-nav-page-y: 0px;
   }
@@ -805,7 +805,7 @@
     box-shadow: none;
   }
   /* The page keeps its size and rounds off while it's away from the edge. */
-  :root[data-kz-nav]:not([data-kz-nav="closed"]) [data-contrib-shell] > div > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
+  :root[data-kz-nav]:not([data-kz-nav="closed"]) :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
     border-radius: 16px;
     overflow: clip;
   }
@@ -877,7 +877,7 @@
 /* ---- Woday-inspired calm workspace -------------------------------------
    Existing Hermes layout, native tabs, native command palette and drawer.
    No cloned content, calendars, routing, or overlay interception. */
-:root[data-hermes-theme="kaizen"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) {
   --kaizen-ground: #101111;
   --kaizen-surface: #ffffff;
   --kaizen-soft: #f1f1ee;
@@ -908,7 +908,7 @@
   --conversation-tool-base-size: .75rem;
   --conversation-base-line-height: 1.5rem;
 }
-:root[data-hermes-theme="kaizen"][data-hermes-mode="dark"] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"]))[data-hermes-mode="dark"] {
   --kaizen-ground: #101111;
   --kaizen-surface: #1b1d1b;
   --kaizen-soft: #272a26;
@@ -921,20 +921,20 @@
 }
 /* Keep opaque surfaces inside this theme even when a saved glass preference
    is on. The preference itself is untouched, so other themes keep their glass. */
-:root[data-hermes-theme="kaizen"] [data-contrib-shell] {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-contrib-shell] {
   background: var(--kz-calm-stage) !important;
 }
 :root[data-kz-calm] {
   --kz-pane-gap: 8px;
   --kz-titlebar-height: 46px;
 }
-:root[data-kz-calm] [data-contrib-shell] > div:has(> [data-tree-split], > [data-tree-group]) {
+:root[data-kz-calm] :is([data-contrib-shell] > div:has(> [data-tree-split], > [data-tree-group]), [data-contrib-shell] [data-slot="layout-tree"]) {
   padding: var(--kz-titlebar-height) 14px 14px 0;
   background: var(--kz-calm-stage);
 }
 /* Electron applies overlapping window hit regions in document order.
    Put the drag band before Hermes's native no-drag toolbar controls. */
-:root[data-kz-calm]:not([data-hermes-desktop-host="browser"]):has([data-contrib-shell] > div > :is([data-tree-split], [data-tree-group])) body::before {
+:root[data-kz-calm]:not([data-hermes-desktop-host="browser"]):has(:is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > :is([data-tree-split], [data-tree-group])) body::before {
   content: "";
   position: fixed;
   inset: 0 0 auto;
@@ -1001,7 +1001,7 @@
 }
 /* Rendered tree groups, not hardcoded zone IDs. Dock order, user widths,
    multi-chat tiling, floating panes and resize sashes remain native. */
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"], [data-tree-tab="bots"]), [data-narrow-overlay].left-0) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"], [data-tree-tab="bots"]), [data-narrow-overlay].left-0) {
   --kz-rail-bg: #101111;
   --kz-rail-ink: #e9eae5;
   --kz-rail-muted: #92958d;
@@ -1045,10 +1045,10 @@
   background: var(--kz-rail-bg);
   box-shadow: none;
 }
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"], [data-tree-tab="bots"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover, [data-slot="bots-roster"] button[data-roster-key]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"], [data-tree-tab="bots"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], .row-hover, [data-slot="bots-roster"] button[data-roster-key]) {
   border-radius: 12px;
 }
-:root[data-hermes-theme="kaizen"] :is([data-tree-group]:has([data-tree-tab="sessions"], [data-tree-tab="bots"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], button[data-roster-key], [data-tree-tab], [data-narrow-overlay-tab]):is([data-active="true"], [aria-selected="true"], [aria-current="page"], [class*="bg-(--ui-control-active-background)"], [class*="bg-(--ui-row-active-background)"]) {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) :is([data-tree-group]:has([data-tree-tab="sessions"], [data-tree-tab="bots"]), [data-narrow-overlay].left-0) :is([data-sidebar="menu-button"], button[data-roster-key], [data-tree-tab], [data-narrow-overlay-tab]):is([data-active="true"], [aria-selected="true"], [aria-current="page"], [class*="bg-(--ui-control-active-background)"], [class*="bg-(--ui-row-active-background)"]) {
   background: var(--kz-rail-active-bg) !important;
   color: var(--kz-rail-active-ink) !important;
   --foreground: var(--kz-rail-active-ink);
@@ -1056,8 +1056,8 @@
   --ui-text-secondary: var(--kz-rail-active-ink);
   --ui-text-tertiary: var(--kz-rail-active-ink);
 }
-:root[data-hermes-theme="kaizen"] [data-sidebar="menu-button"][aria-current="page"] .codicon,
-:root[data-hermes-theme="kaizen"] [data-sidebar="menu-button"][class*="bg-(--ui-control-active-background)"] .codicon {
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-sidebar="menu-button"][aria-current="page"] .codicon,
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-sidebar="menu-button"][class*="bg-(--ui-control-active-background)"] .codicon {
   color: var(--kaizen-brand);
 }
 /* The real session header + menu. The layout tree hides the legacy band when
@@ -1142,12 +1142,12 @@
 .kz-calm-search-compact .kz-calm-search-label { display: none; }
 .kz-calm-sidebar-toggle { left: 12px; top: 3px; width: 30px; padding: 0; }
 .kz-calm-search:focus-visible, .kz-calm-sidebar-toggle:focus-visible { outline: 2px solid #f08677; outline-offset: 2px; }
-:root[data-hermes-theme="kaizen"] [data-slot="command-input-wrapper"] { border-radius: 999px; }
-:root[data-hermes-theme="kaizen"] [data-slot="command-item"] { border-radius: 10px; }
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="command-input-wrapper"] { border-radius: 999px; }
+:root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) [data-slot="command-item"] { border-radius: 10px; }
 @media (max-width: 639.98px) {
-  :root[data-hermes-theme="kaizen"] { --conversation-text-base-size: .875rem; --conversation-base-line-height: 1.375rem; }
+  :root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"])) { --conversation-text-base-size: .875rem; --conversation-base-line-height: 1.375rem; }
   :root[data-kz-calm] { --kz-titlebar-height: 50px; }
-  :root[data-kz-calm] [data-contrib-shell] > div:has(> [data-tree-split], > [data-tree-group]) {
+  :root[data-kz-calm] :is([data-contrib-shell] > div:has(> [data-tree-split], > [data-tree-group]), [data-contrib-shell] [data-slot="layout-tree"]) {
     padding: var(--kz-titlebar-height) 7px 7px;
   }
   :root[data-kz-calm] [data-tree-group]:not([data-pane-host]):not(:has([data-tree-tab="sessions"], [data-tree-tab="bots"])) { border-radius: 16px; }
@@ -1168,19 +1168,19 @@
     --kz-nav-open: 240ms;
     --kz-nav-close: 190ms;
   }
-  :root[data-kz-calm][data-kz-nav] [data-contrib-shell] > div:has(> [data-tree-split], > [data-tree-group]) {
+  :root[data-kz-calm][data-kz-nav] :is([data-contrib-shell] > div:has(> [data-tree-split], > [data-tree-group]), [data-contrib-shell] [data-slot="layout-tree"]) {
     padding-left: 14px;
   }
-  :root[data-kz-calm][data-kz-nav] [data-contrib-shell] > div > [data-tree-split] > div:has([data-tree-tab="sessions"]) {
+  :root[data-kz-calm][data-kz-nav] :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:has([data-tree-tab="sessions"]) {
     position: absolute;
   }
-  :root[data-kz-calm][data-kz-nav] [data-contrib-shell] > div > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
+  :root[data-kz-calm][data-kz-nav] :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
     margin-left: 0;
     background: transparent;
     transform: none;
     will-change: auto;
   }
-  :root[data-kz-calm]:is([data-kz-nav="opening"], [data-kz-nav="open"]) [data-contrib-shell] > div > [data-tree-split] > div:nth-child(1 of :has(> :is([data-tree-split], [data-tree-group])):not(:has([data-tree-tab="sessions"])):not([style*="display: none"])) {
+  :root[data-kz-calm]:is([data-kz-nav="opening"], [data-kz-nav="open"]) :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:nth-child(1 of :has(> :is([data-tree-split], [data-tree-group])):not(:has([data-tree-tab="sessions"])):not([style*="display: none"])) {
     margin-left: var(--kz-nav-page-x);
   }
   :root[data-kz-calm][data-kz-nav] [data-tree-group]:has([data-tree-tab="sessions"]) {
@@ -1201,10 +1201,10 @@
      so the text column ends exactly where the narrower page puts it. The margin
      then switches in one style pass where both layouts look the same:
      on landing when opening, on the first frame when closing. */
-  :root[data-kz-calm][data-kz-nav] [data-contrib-shell] > div > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
+  :root[data-kz-calm][data-kz-nav] :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:not(:has([data-tree-tab="sessions"])) {
     transition-property: none;
   }
-  :root[data-kz-calm][data-kz-nav="opening"] [data-contrib-shell] > div > [data-tree-split] > div:nth-child(1 of :has(> :is([data-tree-split], [data-tree-group])):not(:has([data-tree-tab="sessions"])):not([style*="display: none"])):has([data-kz-slide]) {
+  :root[data-kz-calm][data-kz-nav="opening"] :is([data-contrib-shell] > div, [data-contrib-shell] [data-slot="layout-tree"]) > [data-tree-split] > div:nth-child(1 of :has(> :is([data-tree-split], [data-tree-group])):not(:has([data-tree-tab="sessions"])):not([style*="display: none"])):has([data-kz-slide]) {
     margin-left: 0;
   }
   :root[data-kz-calm][data-kz-nav="opening"] [data-kz-slide] {
@@ -1263,3 +1263,53 @@
 
 /* Untitled chats (bot chats, fresh drafts): no "New session" header box. */
 :root[data-kz-calm] [data-chat-surface] > header[data-kz-untitled] { display: none !important; }
+
+/* ── Hermes 1.0 redesigned shell ("Portal", <html data-shell="portal">) ─────────────────────────────
+   Everything above is the classic shell's and stands down here: Portal brings its own rail, grouped
+   sidebar, command search and composer. Kaizen speaks only through Portal's documented tokens: a dark
+   window frame in both modes around a paper (light) or charcoal (dark) workspace, Hanken Grotesk and
+   the restrained signal red, which yields to an accent the person picks in Settings > Appearance.
+   [data-custom-skin] is set for every non-Portal skin, so it is always present with Kaizen; it lifts these
+   rules over the redesign's own skin rules (color.css) without !important. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin] {
+  --portal-skin-window: #101111;
+  --portal-font-display: var(--dt-font-chosen, "Kaizen Hanken"), var(--dt-font-sans);
+  --portal-font-body: var(--dt-font-chosen, "Kaizen Hanken"), var(--dt-font-sans);
+  /* Opaque workspace: the redesign's 92-96% veils let the dark frame grey the paper. */
+  --portal-surface-stage-veil: var(--theme-background-seed);
+  --portal-surface-stage-veil-conversation: var(--theme-background-seed);
+  /* The frame is dark in both modes, so whatever sits on it takes light ink. */
+  --portal-rail-ink: rgb(233 234 229 / 0.64);
+  --portal-rail-ink-selected: #f1f2ed;
+  --portal-rail-fill-hover: rgb(233 234 229 / 0.08);
+  --portal-rail-fill-selected: rgb(233 234 229 / 0.13);
+  --portal-surface-chrome: rgb(233 234 229 / 0.06);
+  --portal-surface-chrome-hover: rgb(233 234 229 / 0.1);
+  --portal-surface-chrome-pressed: rgb(233 234 229 / 0.13);
+  --portal-text-chrome: rgb(233 234 229 / 0.7);
+  --portal-nav-brand-ink: #f1f2ed;
+  --portal-nav-ink: rgb(233 234 229 / 0.72);
+  --portal-nav-ink-active: #f1f2ed;
+  --portal-nav-count-ink: rgb(233 234 229 / 0.62);
+  --portal-nav-fill-hover: rgb(233 234 229 / 0.07);
+  --portal-nav-fill-selected: rgb(233 234 229 / 0.12);
+}
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not([data-portal-accent]) {
+  --portal-raw-accent: #ce4436;
+  --portal-raw-accent-on: #ffffff;
+  --portal-raw-accent-ink-light: #b1372b;
+  --portal-raw-accent-ink-dark: #f08677;
+}
+:root.dark[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not([data-portal-accent]) {
+  --portal-raw-accent: #d75143;
+}
+/* Light: the chat sidebar sits on the paper side of the frame, a shade off white. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"][data-custom-skin]:not(.dark) {
+  --portal-sidebar-background: #f5f5f2;
+  --portal-sidebar-panel-background: #f5f5f2;
+  --portal-page-sidebar-background: #f5f5f2;
+}
+/* No stripes: the composer's colour edge stays off under Kaizen. */
+:root[data-shell="portal"][data-hermes-theme="kaizen"] :is(.portal-composer-edge, [data-room-composer-edge]) {
+  display: none;
+}

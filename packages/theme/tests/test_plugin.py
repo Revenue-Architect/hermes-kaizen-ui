@@ -87,3 +87,28 @@ def test_colors_and_finish_match_both_modes():
     assert "--kz-titlebar-height: 46px" in css
     assert "padding: var(--kz-titlebar-height) 14px 14px 0" in css
 
+
+
+def test_classic_rules_stand_down_in_the_redesigned_shell():
+    css = (ROOT / "src" / "theme.css").read_text(encoding="utf-8")
+    js = (ROOT / "src" / "plugin.mjs").read_text(encoding="utf-8")
+    classic = ':root[data-hermes-theme="kaizen"]:where(:not([data-shell="portal"]))'
+    for line in css.splitlines():
+        if ':root[data-hermes-theme="kaizen"]' in line and not any(k in line.lower() for k in ("a2ui", "openui")):
+            assert classic in line, line
+    # The card nav and header marker follow both the theme and a live shell switch.
+    assert "attributeFilter: WATCHED" in js and "'data-shell'" in js
+    assert js.count("classicKaizen(root)") >= 2
+    # Hermes 1.0 wraps the tree in layout-cover > layout-tree, in classic too.
+    assert '[data-slot="layout-tree"]) > [data-tree-split]' in js
+    assert "[data-contrib-shell] > div > [data-tree-split]" not in css
+
+
+def test_redesigned_shell_speaks_through_portal_tokens():
+    css = (ROOT / "src" / "theme.css").read_text(encoding="utf-8")
+    portal = css[css.index('Hermes 1.0 redesigned shell'):]
+    for token in ("--portal-skin-window: #101111", "--portal-font-body", "--portal-raw-accent: #ce4436",
+                  "--portal-nav-ink:", "--portal-rail-ink:", "--portal-surface-stage-veil-conversation"):
+        assert token in portal, token
+    # A picked accent wins over Kaizen red.
+    assert ":not([data-portal-accent])" in portal

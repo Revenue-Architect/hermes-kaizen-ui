@@ -15,6 +15,8 @@ The navigation lies behind the page. Clicking the top-left sidebar button slides
 
 ## Compatibility and verification
 
+Hermes 1.0's redesigned interface ("Portal") brings its own rail, grouped sidebar, command search and composer, so there the theme stays out of the layout: the card slide and title-bar search stand down, and Kaizen speaks only through Portal's tokens. That gives a dark window frame and rail in both modes around a paper or charcoal workspace, Hanken Grotesk, and Kaizen red, which yields to an accent picked in Settings > Appearance. The classic shell keeps the calm navigation described above, on 0.23.x and 1.0 alike; switching shells live hands over cleanly.
+
 Theme CSS uses Hermes's documented `data-slot` hooks plus current layout-tree attributes. The real session header is restyled rather than copied. The slide owns only the sidebar button's press; it never edits saved layout or local storage, and stands down if the panes are flipped. Layout-hook changes in a future Desktop release may require theme adjustments.
 
 The implementation was exercised in real Chromium with the built theme bundle, source-based DOM fixtures and a native-action adapter, in light/dark at 320, 390, 640, 768, 1024 and 1440px. Those fixtures are not proof of a live client session. Deploy the same built `desktop/plugin.js` to the gateway for Webapp and to the native computer's local desktop-plugin directory; compare hashes after copying. Keep the prior files for rollback.
