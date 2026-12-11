@@ -895,22 +895,21 @@ function startPortalCardNav(ctx, pref) {
       if (nav.getAttribute('data-collapsed') === before) return;
       watch.disconnect();
       watch = null;
+      /* Read both end positions before any animation starts, so this is one layout, not two. */
       const to = rail.getBoundingClientRect().width;
+      const sheetTo = sheet?.isConnected && sheetFrom !== undefined ? sheet.getBoundingClientRect().left : undefined;
       if (Math.abs(to - from) < 1) {
         settle();
         return;
       }
       const options = { duration: timing[direction], easing };
       const started = [rail.animate({ width: [`${from}px`, `${to}px`] }, options)];
-      if (sheet?.isConnected && sheetFrom !== undefined) {
-        const sheetTo = sheet.getBoundingClientRect().left;
-        if (Math.abs(sheetTo - sheetFrom) >= 1) {
-          started.push(sheet.animate({ insetInlineStart: [`${sheetFrom}px`, `${sheetTo}px`] }, options));
-        }
+      if (sheetTo !== undefined && Math.abs(sheetTo - sheetFrom) >= 1) {
+        started.push(sheet.animate({ insetInlineStart: [`${sheetFrom}px`, `${sheetTo}px`] }, options));
       }
       moving = started;
-      Promise.all(started.map(animation => animation.finished))
-        .then(() => { if (moving === started) settle(); }, () => {});
+      Promise.allSettled(started.map(animation => animation.finished))
+        .then(() => { if (moving === started) settle(); });
     });
     watch.observe(nav, { attributes: true, attributeFilter: ['data-collapsed'] });
     /* The press changed nothing. */

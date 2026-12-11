@@ -1410,4 +1410,4 @@
    off, and the wrapper clips it, so the rail is revealed from behind the card instead of squeezed. */
 :root[data-kz-portal-nav] [data-slot="global-nav"],
 :root[data-kz-portal-nav] [data-slot="global-nav"] * { transition: none !important; animation: none !important; }
-:root[data-kz-portal-nav] :has(> [data-slot="global-nav"]) { overflow: clip; }
+:root[data-kz-portal-nav] :has(> [data-slot="global-nav"]) { overflow-x: clip; }
