@@ -1,4 +1,6 @@
-import { THEMES_AREA } from '@hermes/plugin-sdk';
+import { APPEARANCE_AREAS, THEMES_AREA, ToggleRow } from '@hermes/plugin-sdk';
+import { useSyncExternalStore } from 'react';
+import { jsx } from 'react/jsx-runtime';
 
 // KaizenOS's console palette, adapted to Desktop's existing theme roles.
 // CSS and an OFL-licensed variable font are embedded by build.mjs.
@@ -799,12 +801,187 @@ function markUntitledHeaders(ctx) {
   });
 }
 
+/* Card-style side menu in Hermes 1.0's redesigned shell (Portal).
+ *
+ * Portal has its own rail and its own collapse button, so this keeps Hermes's
+ * state and only changes the motion. A press on the rail's collapse button runs
+ * Hermes's own toggle inside a view transition: the rail is revealed behind
+ * the workspace card while the card steps aside, and the reading column glides
+ * by half the rail's change, as the classic card nav did. Other ways to toggle
+ * (a shortcut, the palette) keep Hermes's own motion. Switched in Settings >
+ * Appearance; on unless turned off. */
+const CARD_NAV = 'cardNav';
+const NAV_BADGE = '[data-slot="global-nav"] [data-slot="global-nav-badge"]';
+
+function cardNavPref(ctx) {
+  const listeners = new Set();
+  let value = ctx.storage?.get?.(CARD_NAV, true) !== false;
+  return {
+    get: () => value,
+    set(next) {
+      value = Boolean(next);
+      ctx.storage?.set?.(CARD_NAV, value);
+      listeners.forEach(listener => listener());
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    }
+  };
+}
+
+function CardNavSetting({ pref }) {
+  const checked = useSyncExternalStore(pref.subscribe, pref.get);
+  return jsx(ToggleRow, {
+    checked,
+    label: 'Card-style side menu',
+    description: 'Opening the side menu slides the page aside, instead of Hermes\'s own collapse.',
+    onChange: next => pref.set(next)
+  });
+}
+
+function startPortalCardNav(ctx, pref) {
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const corners = document.createElement('style');
+  corners.id = 'kaizen-card-nav-corners';
+  let passing = false;
+  let running = null;
+
+  const on = () => pref.get() && !reduced.matches && typeof document.startViewTransition === 'function' &&
+    root.getAttribute('data-hermes-theme') === 'kaizen' && root.getAttribute('data-shell') === 'portal';
+
+  /* Each top-level pane is its own snapshot. A pane that changes width keeps its
+     content centred, so the reading column moves by half the change, and the
+     snapshot's group is painted with the pane's own background, so the edges the
+     narrower image leaves open show the pane's surface. Snapshots escape the
+     card's rounded clip, so a pane corner that sits on a card corner is rounded
+     here. Returns how many panes were named. */
+  function clearNames() {
+    document.querySelectorAll('[data-kz-vt]').forEach(group => {
+      group.style.viewTransitionName = '';
+      group.style.viewTransitionClass = '';
+      group.removeAttribute('data-kz-vt');
+    });
+  }
+
+  function label() {
+    clearNames();
+    const rules = [];
+    const name = (element, id, radii) => {
+      const surface = getComputedStyle(element);
+      element.style.viewTransitionName = id;
+      element.style.viewTransitionClass = 'kz-pane';
+      element.setAttribute('data-kz-vt', '');
+      rules.push(`::view-transition-group(${id}) { border-radius: ${radii}; background-color: ${surface.backgroundColor}; background-image: ${surface.backgroundImage}; }`);
+    };
+    const card = document.querySelector('[data-slot="layout-tree"]');
+    if (card) {
+      const box = card.getBoundingClientRect();
+      const radius = getComputedStyle(card).borderTopLeftRadius;
+      const near = (a, b) => Math.abs(a - b) < 3;
+      [...card.querySelectorAll('[data-tree-group]')]
+        .filter(group => group.offsetParent && !group.parentElement.closest('[data-tree-group]'))
+        .forEach((group, index) => {
+          const rect = group.getBoundingClientRect();
+          const corner = (y, x) => (near(rect[y], box[y]) && near(rect[x], box[x]) ? radius : '0');
+          name(group, `kz-pane-${index}`, `${corner('top', 'left')} ${corner('top', 'right')} ${corner('bottom', 'right')} ${corner('bottom', 'left')}`);
+        });
+    }
+    /* A full page (Settings and the like) is a sheet over the panes, and its rounded card moves the same
+       way. The card's border is hidden while it moves (theme.css), so it never shows inside the surface. */
+    const sheet = document.querySelector('[data-overlay-surface] [data-glass-raised]');
+    if (sheet?.getClientRects().length) {
+      name(sheet, 'kz-pane-sheet', getComputedStyle(sheet).borderTopLeftRadius);
+    }
+    corners.textContent = rules.join('\n');
+    if (!corners.isConnected) {
+      document.head.append(corners);
+    }
+    return rules.length;
+  }
+
+  function unlabel() {
+    clearNames();
+    corners.remove();
+    root.removeAttribute('data-kz-portal-nav');
+  }
+
+  ctx.addEventListener(document, 'click', event => {
+    const badge = !passing && event.target instanceof Element ? event.target.closest(NAV_BADGE) : null;
+    if (!badge || !on()) {
+      return;
+    }
+    if (running) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    /* A page with nothing to slide keeps Hermes's own collapse. */
+    if (!label()) {
+      unlabel();
+      return;
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const before = root.getAttribute('data-global-nav-collapsed');
+    root.setAttribute('data-kz-portal-nav', before === 'true' ? 'opening' : 'closing');
+
+    /* Resolve once Hermes has committed the new rail state, so the new snapshot
+       is the settled layout. The timer covers a toggle that changes nothing. */
+    const update = () => new Promise(resolve => {
+      let settled = false;
+      let cancel = null;
+      const watch = new MutationObserver(() => {
+        if (root.getAttribute('data-global-nav-collapsed') !== before) done();
+      });
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        watch.disconnect();
+        cancel?.();
+        label();
+        resolve();
+      };
+      watch.observe(root, { attributes: true, attributeFilter: ['data-global-nav-collapsed'] });
+      cancel = ctx.setTimeout(done, 300);
+      passing = true;
+      try {
+        badge.click();
+      } finally {
+        passing = false;
+      }
+    });
+
+    running = document.startViewTransition(update);
+    running.finished.finally(() => {
+      running = null;
+      unlabel();
+    });
+  }, true);
+
+  ctx.onDispose(() => {
+    running?.skipTransition();
+    unlabel();
+  });
+}
+
 export default {
   id: 'kaizen-theme',
   name: 'Kaizen Theme',
   register(ctx) {
     ctx.register({ id: 'kaizen', area: THEMES_AREA, data: kaizenTheme });
+    const pref = cardNavPref(ctx);
+    ctx.register({
+      id: 'card-nav-setting',
+      area: APPEARANCE_AREAS.extra,
+      when: () => document.documentElement.getAttribute('data-hermes-theme') === 'kaizen' &&
+        document.documentElement.getAttribute('data-shell') === 'portal',
+      render: () => jsx(CardNavSetting, { pref })
+    });
     startCardNav(ctx);
+    startPortalCardNav(ctx, pref);
     markUntitledHeaders(ctx);
   }
 };
