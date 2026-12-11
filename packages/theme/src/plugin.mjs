@@ -804,12 +804,14 @@ function markUntitledHeaders(ctx) {
 /* Card-style side menu in Hermes 1.0's redesigned shell (Portal).
  *
  * Portal has its own rail and its own collapse button, so this keeps Hermes's
- * state and only changes the motion. A press on the rail's collapse button runs
- * Hermes's own toggle inside a view transition: the rail is revealed behind
- * the workspace card while the card steps aside, and the reading column glides
- * by half the rail's change, as the classic card nav did. Other ways to toggle
- * (a shortcut, the palette) keep Hermes's own motion. Switched in Settings >
- * Appearance; on unless turned off. */
+ * state and only changes the motion. Hermes switches the rail at once; on a
+ * press of the rail's collapse button the rail's wrapper then slides from its
+ * old width to the new one, clipped, in the same frame. The rail is revealed
+ * from behind the card rather than squeezed, and the card and everything in it
+ * lay out live on every frame, so the chats list, the tabs and the reading
+ * column move together. A full page (Settings) slides the same way. Other ways
+ * to toggle (a shortcut, the palette) keep Hermes's own switch. Switched in
+ * Settings > Appearance; on unless turned off. */
 const CARD_NAV = 'cardNav';
 const NAV_BADGE = '[data-slot="global-nav"] [data-slot="global-nav-badge"]';
 
@@ -843,127 +845,88 @@ function CardNavSetting({ pref }) {
 function startPortalCardNav(ctx, pref) {
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const corners = document.createElement('style');
-  corners.id = 'kaizen-card-nav-corners';
-  let passing = false;
-  let running = null;
+  const timing = { opening: 240, closing: 190 };
+  const easing = 'cubic-bezier(0.2, 0.65, 0.3, 1)';
+  let moving = [];
+  let watch = null;
+  /* Hermes writes the workspace's left edge to <html> as --workspace-left from a resize observer, so a
+     sliding workspace would rewrite a root variable on every frame and restyle the whole app each time
+     (about 17 ms a frame, measured). Nothing in the stylesheets reads it, so it is held at its starting
+     value for the length of the slide, and Hermes's latest value applies when the slide ends. */
+  const hold = document.createElement('style');
+  hold.id = 'kaizen-card-nav-hold';
 
-  const on = () => pref.get() && !reduced.matches && typeof document.startViewTransition === 'function' &&
+  const on = () => pref.get() && !reduced.matches &&
     root.getAttribute('data-hermes-theme') === 'kaizen' && root.getAttribute('data-shell') === 'portal';
 
-  /* Each top-level pane is its own snapshot. A pane that changes width keeps its
-     content centred, so the reading column moves by half the change, and the
-     snapshot's group is painted with the pane's own background, so the edges the
-     narrower image leaves open show the pane's surface. Snapshots escape the
-     card's rounded clip, so a pane corner that sits on a card corner is rounded
-     here. Returns how many panes were named. */
-  function clearNames() {
-    document.querySelectorAll('[data-kz-vt]').forEach(group => {
-      group.style.viewTransitionName = '';
-      group.style.viewTransitionClass = '';
-      group.removeAttribute('data-kz-vt');
-    });
-  }
-
-  function label() {
-    clearNames();
-    const rules = [];
-    const name = (element, id, radii) => {
-      const surface = getComputedStyle(element);
-      element.style.viewTransitionName = id;
-      element.style.viewTransitionClass = 'kz-pane';
-      element.setAttribute('data-kz-vt', '');
-      rules.push(`::view-transition-group(${id}) { border-radius: ${radii}; background-color: ${surface.backgroundColor}; background-image: ${surface.backgroundImage}; }`);
-    };
-    const card = document.querySelector('[data-slot="layout-tree"]');
-    if (card) {
-      const box = card.getBoundingClientRect();
-      const radius = getComputedStyle(card).borderTopLeftRadius;
-      const near = (a, b) => Math.abs(a - b) < 3;
-      [...card.querySelectorAll('[data-tree-group]')]
-        .filter(group => group.offsetParent && !group.parentElement.closest('[data-tree-group]'))
-        .forEach((group, index) => {
-          const rect = group.getBoundingClientRect();
-          const corner = (y, x) => (near(rect[y], box[y]) && near(rect[x], box[x]) ? radius : '0');
-          name(group, `kz-pane-${index}`, `${corner('top', 'left')} ${corner('top', 'right')} ${corner('bottom', 'right')} ${corner('bottom', 'left')}`);
-        });
-    }
-    /* A full page (Settings and the like) is a sheet over the panes, and its rounded card moves the same
-       way. The card's border is hidden while it moves (theme.css), so it never shows inside the surface. */
-    const sheet = document.querySelector('[data-overlay-surface] [data-glass-raised]');
-    if (sheet?.getClientRects().length) {
-      name(sheet, 'kz-pane-sheet', getComputedStyle(sheet).borderTopLeftRadius);
-    }
-    corners.textContent = rules.join('\n');
-    if (!corners.isConnected) {
-      document.head.append(corners);
-    }
-    return rules.length;
-  }
-
-  function unlabel() {
-    clearNames();
-    corners.remove();
+  function settle() {
+    moving = [];
     root.removeAttribute('data-kz-portal-nav');
+    hold.remove();
   }
 
   ctx.addEventListener(document, 'click', event => {
-    const badge = !passing && event.target instanceof Element ? event.target.closest(NAV_BADGE) : null;
-    if (!badge || !on()) {
+    const badge = event.target instanceof Element ? event.target.closest(NAV_BADGE) : null;
+    const nav = badge?.closest('[data-slot="global-nav"]');
+    const rail = nav?.parentElement;
+    if (!rail || !on()) {
       return;
     }
-    if (running) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      return;
-    }
-    /* A page with nothing to slide keeps Hermes's own collapse. */
-    if (!label()) {
-      unlabel();
-      return;
-    }
-    event.preventDefault();
-    event.stopImmediatePropagation();
 
-    const before = root.getAttribute('data-global-nav-collapsed');
-    root.setAttribute('data-kz-portal-nav', before === 'true' ? 'opening' : 'closing');
+    /* Read where things are now (mid-slide, if a slide is running), before Hermes switches. */
+    const sheet = document.querySelector('[data-overlay-surface]');
+    const from = rail.getBoundingClientRect().width;
+    const sheetFrom = sheet?.getBoundingClientRect().left;
+    const before = nav.getAttribute('data-collapsed');
+    watch?.disconnect();
+    moving.forEach(animation => animation.cancel());
+    moving = [];
+    const direction = before === 'true' ? 'opening' : 'closing';
+    if (!hold.isConnected) {
+      const left = getComputedStyle(root).getPropertyValue('--workspace-left').trim();
+      hold.textContent = left ? `:root[data-kz-portal-nav] { --workspace-left: ${left} !important; }` : '';
+      document.head.append(hold);
+    }
+    root.setAttribute('data-kz-portal-nav', direction);
 
-    /* Resolve once Hermes has committed the new rail state, so the new snapshot
-       is the settled layout. The timer covers a toggle that changes nothing. */
-    const update = () => new Promise(resolve => {
-      let settled = false;
-      let cancel = null;
-      const watch = new MutationObserver(() => {
-        if (root.getAttribute('data-global-nav-collapsed') !== before) done();
-      });
-      const done = () => {
-        if (settled) return;
-        settled = true;
-        watch.disconnect();
-        cancel?.();
-        label();
-        resolve();
-      };
-      watch.observe(root, { attributes: true, attributeFilter: ['data-global-nav-collapsed'] });
-      cancel = ctx.setTimeout(done, 300);
-      passing = true;
-      try {
-        badge.click();
-      } finally {
-        passing = false;
+    /* Hermes commits the new rail in a microtask after this click, before the next paint. Start the slide
+       right there, so the first frame painted is the first frame of the slide. */
+    watch = new MutationObserver(() => {
+      if (nav.getAttribute('data-collapsed') === before) return;
+      watch.disconnect();
+      watch = null;
+      const to = rail.getBoundingClientRect().width;
+      if (Math.abs(to - from) < 1) {
+        settle();
+        return;
       }
+      const options = { duration: timing[direction], easing };
+      const started = [rail.animate({ width: [`${from}px`, `${to}px`] }, options)];
+      if (sheet?.isConnected && sheetFrom !== undefined) {
+        const sheetTo = sheet.getBoundingClientRect().left;
+        if (Math.abs(sheetTo - sheetFrom) >= 1) {
+          started.push(sheet.animate({ insetInlineStart: [`${sheetFrom}px`, `${sheetTo}px`] }, options));
+        }
+      }
+      moving = started;
+      Promise.all(started.map(animation => animation.finished))
+        .then(() => { if (moving === started) settle(); }, () => {});
     });
-
-    running = document.startViewTransition(update);
-    running.finished.finally(() => {
-      running = null;
-      unlabel();
-    });
+    watch.observe(nav, { attributes: true, attributeFilter: ['data-collapsed'] });
+    /* The press changed nothing. */
+    ctx.setTimeout(() => {
+      if (watch) {
+        watch.disconnect();
+        watch = null;
+        if (!moving.length) settle();
+      }
+    }, 300);
   }, true);
 
   ctx.onDispose(() => {
-    running?.skipTransition();
-    unlabel();
+    watch?.disconnect();
+    moving.forEach(animation => animation.cancel());
+    settle();
   });
 }
 

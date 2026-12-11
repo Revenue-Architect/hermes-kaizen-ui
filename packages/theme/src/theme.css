@@ -1405,38 +1405,9 @@
   border-color: transparent !important;
 }
 
-/* Card-style side menu in Portal (plugin.mjs, startPortalCardNav). The script runs Hermes's own rail toggle
-   inside a view transition while <html data-kz-portal-nav> is set. The rail is revealed from behind the card
-   rather than stretched; each pane snapshot is drawn at its real size and centred on a group painted with the
-   pane's own background (set per pane by the script), so a pane that narrows never shows the stage. Same timing and curve as
-   the classic card nav. */
-:root[data-kz-portal-nav] {
-  --kz-portal-nav-ms: 240ms;
-  --kz-portal-nav-ease: cubic-bezier(0.2, 0.65, 0.3, 1);
-}
-:root[data-kz-portal-nav="closing"] { --kz-portal-nav-ms: 190ms; }
+/* Card-style side menu in Portal (plugin.mjs, startPortalCardNav). While the rail's wrapper slides between its
+   old and new width (<html data-kz-portal-nav>), the rail itself stays at its new state with its own transitions
+   off, and the wrapper clips it, so the rail is revealed from behind the card instead of squeezed. */
 :root[data-kz-portal-nav] [data-slot="global-nav"],
 :root[data-kz-portal-nav] [data-slot="global-nav"] * { transition: none !important; animation: none !important; }
-:root[data-kz-portal-nav] [data-slot="global-nav"] { view-transition-name: kz-rail; }
-:root[data-kz-portal-nav] [data-window-controls] { view-transition-name: kz-controls; }
-:root[data-kz-portal-nav] [data-overlay-surface] [data-glass-raised] { border-color: transparent !important; box-shadow: none !important; }
-:root[data-kz-portal-nav]::view-transition-group(*) {
-  animation-duration: var(--kz-portal-nav-ms);
-  animation-timing-function: var(--kz-portal-nav-ease);
-}
-:root[data-kz-portal-nav]::view-transition-old(root),
-:root[data-kz-portal-nav]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-group(kz-rail) { overflow: clip; }
-::view-transition-old(kz-rail), ::view-transition-old(kz-controls) { display: none; }
-::view-transition-new(kz-rail) { animation: none; width: auto; height: 100%; object-fit: none; object-position: left top; }
-::view-transition-new(kz-controls) { animation: none; }
-::view-transition-group(*.kz-pane) { overflow: clip; }
-::view-transition-old(*.kz-pane) { display: none; }
-::view-transition-new(*.kz-pane) {
-  animation: none;
-  width: auto;
-  height: 100%;
-  object-fit: none;
-  left: 50%;
-  translate: -50% 0;
-}
+:root[data-kz-portal-nav] :has(> [data-slot="global-nav"]) { overflow: clip; }
